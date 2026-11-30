@@ -18,7 +18,7 @@ function renderFeed(orders) {
     const sc = statusClass(actualStatus);
     const showNewBadge = isToday(ts) && o.status && o.status !== 'New';
     // The Pay button only appears in the browser that placed the order (it holds the order_token).
-    const canPay = isPayable(actualStatus) && hasOrderToken(o.order_id);
+    const canPay = isPayable(actualStatus);
     const statusLabel = actualStatus === 'ProofSubmitted' ? 'Proof sent' : actualStatus;
     const fp = `${oid}|${actualStatus}|${tot}|${o.comment || ''}|${inAdminView() ? 1 : 0}|${canPay ? 1 : 0}`;
 
